@@ -1,0 +1,6 @@
+build/
+build-cov/
+*.gcda
+*.gcno
+*.info
+.DS_Store
