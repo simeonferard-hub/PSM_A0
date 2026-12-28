@@ -1,8 +1,26 @@
 [
 {
   "directory": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug",
-  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\PSM_A0.dir\\main.c.obj -c C:\\Users\\Simeo\\CLionProjects\\PSM_A0\\main.c",
-  "file": "C:/Users/Simeo/CLionProjects/PSM_A0/main.c",
-  "output": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/CMakeFiles/PSM_A0.dir/main.c.obj"
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -IC:/Users/Simeo/CLionProjects/PSM_A0/src/math -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\qmath.dir\\src\\math\\qcomplex.c.obj -c C:\\Users\\Simeo\\CLionProjects\\PSM_A0\\src\\math\\qcomplex.c",
+  "file": "C:/Users/Simeo/CLionProjects/PSM_A0/src/math/qcomplex.c",
+  "output": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/CMakeFiles/qmath.dir/src/math/qcomplex.c.obj"
+},
+{
+  "directory": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -IC:/Users/Simeo/CLionProjects/PSM_A0/src/math -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\qmath.dir\\src\\math\\qvec2.c.obj -c C:\\Users\\Simeo\\CLionProjects\\PSM_A0\\src\\math\\qvec2.c",
+  "file": "C:/Users/Simeo/CLionProjects/PSM_A0/src/math/qvec2.c",
+  "output": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/CMakeFiles/qmath.dir/src/math/qvec2.c.obj"
+},
+{
+  "directory": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNITY_INCLUDE_DOUBLE -IC:/Users/Simeo/CLionProjects/PSM_A0/src/math -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-src/src -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\test_math.dir\\tests\\test_math.c.obj -c C:\\Users\\Simeo\\CLionProjects\\PSM_A0\\tests\\test_math.c",
+  "file": "C:/Users/Simeo/CLionProjects/PSM_A0/tests/test_math.c",
+  "output": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/CMakeFiles/test_math.dir/tests/test_math.c.obj"
+},
+{
+  "directory": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -DUNITY_INCLUDE_DOUBLE -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-src/src -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build -g -std=c11 -fdiagnostics-color=always -Waddress -Waggregate-return -Wformat-nonliteral -Wformat-security -Wformat -Winit-self -Wmissing-declarations -Wmissing-include-dirs -Wno-multichar -Wno-parentheses -Wno-type-limits -Wno-unused-parameter -Wunreachable-code -Wwrite-strings -Wpointer-arith -Werror -Wall -o _deps\\unity-build\\CMakeFiles\\unity.dir\\src\\unity.c.obj -c C:\\Users\\Simeo\\CLionProjects\\PSM_A0\\cmake-build-debug\\_deps\\unity-src\\src\\unity.c",
+  "file": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-src/src/unity.c",
+  "output": "C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build/CMakeFiles/unity.dir/src/unity.c.obj"
 }
 ]

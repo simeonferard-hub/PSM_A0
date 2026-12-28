@@ -1,0 +1,12 @@
+# ninja log v7
+37	226	8201648080531416	CMakeFiles/qmath.dir/src/math/qvec2.c.obj	36fb946aed651c1c
+19	229	8201648080346140	CMakeFiles/qmath.dir/src/math/qcomplex.c.obj	d4706641c4351950
+68	421	8201648080831427	CMakeFiles/test_math.dir/tests/test_math.c.obj	c656b72b4af383f8
+229	609	8201648082452050	libqmath.a	a12e999bd19f3bc2
+54	818	8201648080691443	_deps/unity-build/CMakeFiles/unity.dir/src/unity.c.obj	d79cf9ce9b47c612
+818	1075	8201648088334191	_deps/unity-build/libunity.a	b7edcb148198de61
+1075	1415	8201648090907223	test_math.exe	37d0344b95121e56
+23	237	8201648844658982	CMakeFiles/test_math.dir/tests/test_math.c.obj	2f17da75c1b41cbb
+9	355	8201648844513768	_deps/unity-build/CMakeFiles/unity.dir/src/unity.c.obj	eb0da11132dab7e9
+355	547	8201648847979700	_deps/unity-build/libunity.a	b7edcb148198de61
+548	747	8201648849897350	test_math.exe	37d0344b95121e56

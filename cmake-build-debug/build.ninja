@@ -41,44 +41,100 @@ include CMakeFiles/rules.ninja
 
 cmake_ninja_workdir = C$:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/
 # =============================================================================
-# Object build statements for EXECUTABLE target PSM_A0
+# Object build statements for STATIC_LIBRARY target qmath
 
 
 #############################################
-# Order-only phony target for PSM_A0
+# Order-only phony target for qmath
 
-build cmake_object_order_depends_target_PSM_A0: phony || .
+build cmake_object_order_depends_target_qmath: phony || .
 
-build CMakeFiles/PSM_A0.dir/main.c.obj: C_COMPILER__PSM_A0_unscanned_Debug C$:/Users/Simeo/CLionProjects/PSM_A0/main.c || cmake_object_order_depends_target_PSM_A0
+build CMakeFiles/qmath.dir/src/math/qcomplex.c.obj: C_COMPILER__qmath_unscanned_Debug C$:/Users/Simeo/CLionProjects/PSM_A0/src/math/qcomplex.c || cmake_object_order_depends_target_qmath
   CONFIG = Debug
-  DEP_FILE = CMakeFiles\PSM_A0.dir\main.c.obj.d
+  DEP_FILE = CMakeFiles\qmath.dir\src\math\qcomplex.c.obj.d
   FLAGS = -g -std=gnu11 -fdiagnostics-color=always
-  OBJECT_DIR = CMakeFiles\PSM_A0.dir
-  OBJECT_FILE_DIR = CMakeFiles\PSM_A0.dir
-  TARGET_COMPILE_PDB = CMakeFiles\PSM_A0.dir\
-  TARGET_PDB = PSM_A0.pdb
-  TARGET_SUPPORT_DIR = CMakeFiles\PSM_A0.dir
+  INCLUDES = -IC:/Users/Simeo/CLionProjects/PSM_A0/src/math
+  OBJECT_DIR = CMakeFiles\qmath.dir
+  OBJECT_FILE_DIR = CMakeFiles\qmath.dir\src\math
+  TARGET_SUPPORT_DIR = CMakeFiles\qmath.dir
+
+build CMakeFiles/qmath.dir/src/math/qvec2.c.obj: C_COMPILER__qmath_unscanned_Debug C$:/Users/Simeo/CLionProjects/PSM_A0/src/math/qvec2.c || cmake_object_order_depends_target_qmath
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\qmath.dir\src\math\qvec2.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  INCLUDES = -IC:/Users/Simeo/CLionProjects/PSM_A0/src/math
+  OBJECT_DIR = CMakeFiles\qmath.dir
+  OBJECT_FILE_DIR = CMakeFiles\qmath.dir\src\math
+  TARGET_SUPPORT_DIR = CMakeFiles\qmath.dir
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target PSM_A0
+# Link build statements for STATIC_LIBRARY target qmath
 
 
 #############################################
-# Link the executable PSM_A0.exe
+# Link the static library libqmath.a
 
-build PSM_A0.exe: C_EXECUTABLE_LINKER__PSM_A0_Debug CMakeFiles/PSM_A0.dir/main.c.obj
+build libqmath.a: C_STATIC_LIBRARY_LINKER__qmath_Debug CMakeFiles/qmath.dir/src/math/qcomplex.c.obj CMakeFiles/qmath.dir/src/math/qvec2.c.obj
   CONFIG = Debug
-  FLAGS = -g
-  LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
-  OBJECT_DIR = CMakeFiles\PSM_A0.dir
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\qmath.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\PSM_A0.dir\
-  TARGET_FILE = PSM_A0.exe
-  TARGET_IMPLIB = libPSM_A0.dll.a
-  TARGET_PDB = PSM_A0.pdb
-  TARGET_SUPPORT_DIR = CMakeFiles\PSM_A0.dir
+  TARGET_FILE = libqmath.a
+  TARGET_PDB = qmath.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\qmath.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target test_math
+
+
+#############################################
+# Order-only phony target for test_math
+
+build cmake_object_order_depends_target_test_math: phony || cmake_object_order_depends_target_qmath cmake_object_order_depends_target_unity
+
+build CMakeFiles/test_math.dir/tests/test_math.c.obj: C_COMPILER__test_math_unscanned_Debug C$:/Users/Simeo/CLionProjects/PSM_A0/tests/test_math.c || cmake_object_order_depends_target_test_math
+  CONFIG = Debug
+  DEFINES = -DUNITY_INCLUDE_DOUBLE
+  DEP_FILE = CMakeFiles\test_math.dir\tests\test_math.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  INCLUDES = -IC:/Users/Simeo/CLionProjects/PSM_A0/src/math -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-src/src -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build
+  OBJECT_DIR = CMakeFiles\test_math.dir
+  OBJECT_FILE_DIR = CMakeFiles\test_math.dir\tests
+  TARGET_SUPPORT_DIR = CMakeFiles\test_math.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target test_math
+
+
+#############################################
+# Link the executable test_math.exe
+
+build test_math.exe: C_EXECUTABLE_LINKER__test_math_Debug CMakeFiles/test_math.dir/tests/test_math.c.obj | libqmath.a _deps/unity-build/libunity.a || _deps/unity-build/libunity.a libqmath.a
+  CONFIG = Debug
+  FLAGS = -g
+  LINK_LIBRARIES = libqmath.a  _deps/unity-build/libunity.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\test_math.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = test_math.exe
+  TARGET_IMPLIB = libtest_math.dll.a
+  TARGET_PDB = test_math.exe.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\test_math.dir
+
+
+#############################################
+# Utility command for test
+
+build CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\ctest.exe" "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build test: phony CMakeFiles/test.util
 
 
 #############################################
@@ -103,10 +159,177 @@ build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 
 build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
+
+#############################################
+# Utility command for list_install_components
+
+build list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build CMakeFiles/install.util: CUSTOM_COMMAND all
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -P cmake_install.cmake"
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build install: phony CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build CMakeFiles/install/local.util: CUSTOM_COMMAND all
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build install/local: phony CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build CMakeFiles/install/strip.util: CUSTOM_COMMAND all
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build install/strip: phony CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# C:/Users/Simeo/CLionProjects/PSM_A0/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target unity
+
+
+#############################################
+# Order-only phony target for unity
+
+build cmake_object_order_depends_target_unity: phony || .
+
+build _deps/unity-build/CMakeFiles/unity.dir/src/unity.c.obj: C_COMPILER__unity_unscanned_Debug C$:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-src/src/unity.c || cmake_object_order_depends_target_unity
+  CONFIG = Debug
+  DEFINES = -DUNITY_INCLUDE_DOUBLE
+  DEP_FILE = _deps\unity-build\CMakeFiles\unity.dir\src\unity.c.obj.d
+  FLAGS = -g -std=c11 -fdiagnostics-color=always -Waddress -Waggregate-return -Wformat-nonliteral -Wformat-security -Wformat -Winit-self -Wmissing-declarations -Wmissing-include-dirs -Wno-multichar -Wno-parentheses -Wno-type-limits -Wno-unused-parameter -Wunreachable-code -Wwrite-strings -Wpointer-arith -Werror -Wall
+  INCLUDES = -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-src/src -IC:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build
+  OBJECT_DIR = _deps\unity-build\CMakeFiles\unity.dir
+  OBJECT_FILE_DIR = _deps\unity-build\CMakeFiles\unity.dir\src
+  TARGET_SUPPORT_DIR = _deps\unity-build\CMakeFiles\unity.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target unity
+
+
+#############################################
+# Link the static library _deps\unity-build\libunity.a
+
+build _deps/unity-build/libunity.a: C_STATIC_LIBRARY_LINKER__unity_Debug _deps/unity-build/CMakeFiles/unity.dir/src/unity.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = _deps\unity-build\CMakeFiles\unity.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = _deps\unity-build\libunity.a
+  TARGET_PDB = unity.a.dbg
+  TARGET_SUPPORT_DIR = _deps\unity-build\CMakeFiles\unity.dir
+
+
+#############################################
+# Utility command for test
+
+build _deps/unity-build/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug\_deps\unity-build && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\ctest.exe" "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build _deps/unity-build/test: phony _deps/unity-build/CMakeFiles/test.util
+
+
+#############################################
+# Utility command for edit_cache
+
+build _deps/unity-build/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug\_deps\unity-build && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -E echo "No interactive CMake dialog available.""
+  DESC = No interactive CMake dialog available...
+  restat = 1
+
+build _deps/unity-build/edit_cache: phony _deps/unity-build/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build _deps/unity-build/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug\_deps\unity-build && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" --regenerate-during-build -SC:\Users\Simeo\CLionProjects\PSM_A0 -BC:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build _deps/unity-build/rebuild_cache: phony _deps/unity-build/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build _deps/unity-build/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build _deps/unity-build/CMakeFiles/install.util: CUSTOM_COMMAND _deps/unity-build/all
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug\_deps\unity-build && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -P cmake_install.cmake"
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build _deps/unity-build/install: phony _deps/unity-build/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build _deps/unity-build/CMakeFiles/install/local.util: CUSTOM_COMMAND _deps/unity-build/all
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug\_deps\unity-build && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build _deps/unity-build/install/local: phony _deps/unity-build/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build _deps/unity-build/CMakeFiles/install/strip.util: CUSTOM_COMMAND _deps/unity-build/all
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Simeo\CLionProjects\PSM_A0\cmake-build-debug\_deps\unity-build && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build _deps/unity-build/install/strip: phony _deps/unity-build/CMakeFiles/install/strip.util
+
 # =============================================================================
 # Target aliases.
 
-build PSM_A0: phony PSM_A0.exe
+build libunity.a: phony _deps/unity-build/libunity.a
+
+build qmath: phony libqmath.a
+
+build test_math: phony test_math.exe
+
+build unity: phony _deps/unity-build/libunity.a
 
 # =============================================================================
 # Folder targets.
@@ -116,14 +339,14 @@ build PSM_A0: phony PSM_A0.exe
 #############################################
 # Folder: C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug
 
-build codegen: phony
+build all: phony libqmath.a test_math.exe _deps/unity-build/all
 
 # =============================================================================
 
 #############################################
-# Folder: C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug
+# Folder: C:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build
 
-build all: phony PSM_A0.exe
+build _deps/unity-build/all: phony _deps/unity-build/libunity.a
 
 # =============================================================================
 # Built-in targets
@@ -132,14 +355,14 @@ build all: phony PSM_A0.exe
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/cmake_install.cmake: RERUN_CMAKE | C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCCompilerABI.c C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCompilerIdDetection.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompilerSupport.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeParseImplicitLinkInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeParseLibraryArchitecture.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystem.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeTestCompilerCommon.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeTestRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-FindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeInspectCLinker.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/FeatureTesting.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Users/Simeo/CLionProjects/PSM_A0/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
+build build.ninja C$:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/cmake_install.cmake C$:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/_deps/unity-build/cmake_install.cmake C$:/Users/Simeo/CLionProjects/PSM_A0/cmake-build-debug/CTestTestfile.cmake: RERUN_CMAKE | C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakePackageConfigHelpers.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/ExternalProject/shared_internal_commands.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FetchContent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FetchContent/CMakeLists.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FindGit.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FindPackageMessage.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/GNUInstallDirs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/WriteBasicConfigVersionFile.cmake C$:/Users/Simeo/CLionProjects/PSM_A0/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake _deps/unity-src/CMakeLists.txt
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCCompilerABI.c C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCompilerIdDetection.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineCompilerSupport.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeParseImplicitLinkInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeParseLibraryArchitecture.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystem.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeTestCompilerCommon.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeTestRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-FindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeInspectCLinker.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/FeatureTesting.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Users/Simeo/CLionProjects/PSM_A0/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
+build C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakePackageConfigHelpers.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/ExternalProject/shared_internal_commands.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FetchContent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FetchContent/CMakeLists.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FindGit.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/FindPackageMessage.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/GNUInstallDirs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/WriteBasicConfigVersionFile.cmake C$:/Users/Simeo/CLionProjects/PSM_A0/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake _deps/unity-src/CMakeLists.txt: phony
 
 
 #############################################
